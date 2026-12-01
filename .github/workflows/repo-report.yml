@@ -1,0 +1,29 @@
+name: Repo report
+
+on: 
+    workflow_dispatch:
+    schedule:
+        - cron: "0 8 * * 1"
+jobs:
+    report:
+        runs-on: ubuntu-latest
+        env:
+            REPORT_FILE: repo-report.txt
+        steps: 
+            - name: Checkout code
+              uses: actions/checkout@v4
+
+            - name: Build report
+              run: |
+                echo "Repo report for ${{ github.repository }}" > $REPORT_FILE
+                echo "Terraform files: $(find . -name '*.tf' | wc -l)" >> $REPORT_FILE
+                echo "Workflow files: $(ls .github/workflows | wc -l)" >> $REPORT_FILE
+
+            - name: Show report
+              run: cat $REPORT_FILE
+
+            - name: Upload report
+              uses: actions/upload-artifact@v4
+              with:
+                name: repo-report
+                path: ${{ env.REPORT_FILE }}
