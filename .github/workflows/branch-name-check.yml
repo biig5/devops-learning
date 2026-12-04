@@ -1,0 +1,22 @@
+name: Branch name check
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Show branch name
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: echo "Branch name: $BRANCH"
+
+      - name: Fail on bad branch name
+        if: ${{ !startsWith(github.head_ref, 'ci-') && !startsWith(github.head_ref, 'tf-') && !startsWith(github.head_ref, 'docs-') }}
+        run: |
+          echo "Branch name must start with ci-, tf- or docs-"
+          exit 1
