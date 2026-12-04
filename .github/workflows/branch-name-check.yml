@@ -13,7 +13,7 @@ jobs:
       - name: Show branch name
         env:
           BRANCH: ${{ github.head_ref }}
-        run: echo "Branch name: $BRANCH"
+        run: echo "Branch name is $BRANCH"
 
       - name: Fail on bad branch name
         if: ${{ !startsWith(github.head_ref, 'ci-') && !startsWith(github.head_ref, 'tf-') && !startsWith(github.head_ref, 'docs-') }}
