@@ -17,4 +17,4 @@ AWS CLI, Terraform, Docker Compose, Git and GitHub, on Ubuntu (WSL2).
 
 - Terraform state files, the `.terraform/` folder and `*.tfvars` are left out of the repo with `.gitignore`.
 - I check each lab with `terraform plan` and the AWS CLI before and after applying it.
-- Still to come: Terraform modules, GitHub Actions, Kubernetes, and monitoring.
+- Still to come: Terraform modules, GitHub Actions, Kubernetes, and monitoring.test
