@@ -10,6 +10,7 @@ on:
 permissions:
   id-token: write
   contents: read
+  pull-requests: write
 
 jobs:
   plan:
@@ -34,4 +35,20 @@ jobs:
         run: terraform init -input=false
 
       - name: Terraform plan
-        run: terraform plan -input=false -lock-timeout=60s
+        shell: bash
+        run: terraform plan -no-color -input=false -lock-timeout=60s | tee plan.txt
+
+      - name: Comment plan on PR
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          {
+            echo "### Terraform plan for tf-remote-lab"
+            echo
+            echo "~~~"
+            cat plan.txt
+            echo "~~~"
+          } > comment.md
+          gh pr comment "$PR_NUMBER" --body-file comment.md
